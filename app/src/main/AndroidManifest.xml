@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Доступ до інтернету для запитів через Retrofit та OkHttp -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Перевірка наявності мережі перед запитом -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Геолокація користувача на карті енергетичних об'єктів -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <!-- Android 13+ вимагає дозвіл на показ сповіщень. Запит робить екран "Сповіщення" -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- Сенсори не обов'язкові. Без них застосунок показує "Недоступний" -->
+    <uses-feature android:name="android.hardware.sensor.accelerometer" android:required="false" />
+    <uses-feature android:name="android.hardware.sensor.gyroscope" android:required="false" />
+    <uses-feature android:name="android.hardware.sensor.compass" android:required="false" />
+    <uses-feature android:name="android.hardware.sensor.barometer" android:required="false" />
+    <uses-feature android:name="android.hardware.sensor.light" android:required="false" />
+
+    <application
+        android:name=".WindApplication"
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Windspeedmonitoring">
+
+        <!-- Ключ OpenWeatherMap, Gradle підставляє його з файлу секретів -->
+        <meta-data
+            android:name="com.tetiana.wind_speed_monitoring.OPENWEATHER_API_KEY"
+            android:value="${openWeatherApiKey}" />
+
+        <!-- Ключ Google Maps SDK, Gradle підставляє його з файлу секретів -->
+        <meta-data
+            android:name="com.google.android.geo.API_KEY"
+            android:value="${MAPS_API_KEY}" />
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:label="@string/app_name"
+            android:theme="@style/Theme.Windspeedmonitoring">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Кнопки "Підтвердити", "Відкласти" і "Вимкнути" у сповіщеннях
+             exported=false, бо Intent надходить лише з наших PendingIntent -->
+        <receiver
+            android:name=".notifications.NotificationActionReceiver"
+            android:exported="false" />
+    </application>
+
+</manifest>

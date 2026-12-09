@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Підказка MPAndroidChart. Показується при натисканні на точку або стовпчик -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/markerText"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:background="#E6263238"
+    android:padding="8dp"
+    android:textColor="#FFFFFFFF"
+    android:textSize="12sp" />
